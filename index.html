@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Affectiva Emotion Booth</title>
+    <!-- <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/face-api.js/0.22.2/face-api.min.js"
+    ></script> -->
+    <script src="face-api.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📸Affectiva Emotion Booth</h1>
+
+      <div class="video-wrapper">
+        <div class="scanner-container">
+          <video id="webcamVideo" autoplay muted playsinline></video>
+          <div class="loader" id="loader">Loading Models...</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="filterSelect">Filter:</label>
+          <select id="filterSelect">
+            <option value="none">Tanpa Filter</option>
+            <option value="grayscale">Hitam Putih</option>
+            <option value="sepia">Sepia</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="frameSelect">Frame:</label>
+          <select id="frameSelect">
+            <option value="none">Tanpa Frame</option>
+            <option value="classic">Classic</option>
+            <option value="love">Love</option>
+            <option value="party">Party</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="startButton" disabled>Mulai Ambil Foto (3x)</button>
+          <button id="applyFrameButton" class="hidden">
+            Lihat Hasil Akhir
+          </button>
+          <button id="resetButton" class="hidden">Reset & Ulang</button>
+        </div>
+      </div>
+
+      <div id="result-container" class="hidden">
+        <h2>Hasil Photo Strip:</h2>
+        <div id="photostripResult"></div>
+        <a id="downloadLink" download="photostrip.png" class="hidden"
+          >💾 Download Foto</a
+        >
+      </div>
+
+      <!-- Canvas tersembunyi untuk processing -->
+      <canvas id="photoCanvas"></canvas>
+      <canvas id="finalCanvas"></canvas>
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdownOverlay">
+      <div id="countdownText">3</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

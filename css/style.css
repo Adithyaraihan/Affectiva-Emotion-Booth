@@ -1,0 +1,321 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", "Roboto", Helvetica, Arial, sans-serif;
+
+  /* 1. Warna Utama (Base) */
+  background-color: #e0f2fe; /* Sky-100 */
+
+  /* 2. Radial Gradients (Posisi sesuai request) */
+  background-image: 
+    /* Kiri Atas: Putih Kebiruan */ radial-gradient(
+      circle at 0% 0%,
+      hsla(200, 100%, 95%, 1) 0%,
+      transparent 50%
+    ),
+    /* Tengah Atas: Biru Langit Medium */
+      radial-gradient(
+        circle at 50% 0%,
+        hsla(200, 80%, 70%, 1) 0%,
+        transparent 60%
+      ),
+    /* Kanan Atas: Biru Sedikit Lebih Gelap */
+      radial-gradient(
+        circle at 100% 0%,
+        hsla(210, 70%, 60%, 1) 0%,
+        transparent 50%
+      );
+
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  /* PENTING: Karena background CERAH, teks harus GELAP */
+  color: #1e293b; /* Warna Slate-800 (Biru Keabu-abuan Gelap) */
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 850px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+.video-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.scanner-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  background: #000;
+  width: 100%;
+  max-width: 640px;
+}
+
+#webcamVideo {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(-1);
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* --- CONTROLS UI --- */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(205, 205, 205, 0.2); /* Gelapkan area kontrol sedikit */
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.226);
+}
+
+.control-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Label agar terbaca jelas di background gelap */
+label {
+  font-weight: 600;
+  color: #006eff;
+  min-width: 80px;
+  font-size: 0.9rem;
+}
+
+/* --- CUSTOM SELECT/DROPDOWN --- */
+select {
+  flex: 1;
+  padding: 12px 15px;
+  /* Reset default style browser */
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  /* Custom Arrow Icon (SVG Encoded) */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px top 50%;
+  background-size: 10px auto;
+}
+
+select:hover {
+  background-color: #fff;
+  transform: translateY(-1px);
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+/* --- BUTTONS --- */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+#startButton {
+  /* Gradient Tombol Utama */
+  background: linear-gradient(135deg, #53c6ff 0%, #1194f1 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(1, 141, 255, 0.4);
+}
+
+#startButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 136, 255, 0.6);
+  filter: brightness(110%);
+}
+
+#startButton:disabled {
+  background: #cbd5e0;
+  color: #718096;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+#resetButton,
+#applyFrameButton {
+  background: rgba(0, 102, 255, 0.53);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  margin-top: 10px;
+}
+
+#resetButton:hover,
+#applyFrameButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: #fff;
+}
+
+/* --- RESULT AREA --- */
+#result-container {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+h2 {
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+#photostripResult {
+  width: 320px;
+  height: 720px;
+  margin: 0 auto 20px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border: 4px solid #fff;
+}
+
+#downloadLink {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #48bb78; /* Hijau solid untuk CTA akhir */
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+}
+
+#downloadLink:hover {
+  background: #38a169;
+  transform: translateY(-2px);
+}
+
+/* --- UTILS --- */
+.hidden {
+  display: none !important;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+/* Canvas Logic (Jangan diubah karena JS butuh ini) */
+canvas#photoCanvas,
+canvas#finalCanvas {
+  display: none;
+}
+
+/* Filters */
+.grayscale-filter {
+  filter: grayscale(100%);
+}
+.sepia-filter {
+  filter: sepia(100%);
+}
+
+/* --- COUNTDOWN OVERLAY --- */
+#countdownOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.406); /* Darker overlay */
+  /* backdrop-filter: blur(5px); */
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#countdownText {
+  font-size: 150px;
+  color: #6366f1; /* Warna ungu neon */
+  font-weight: 800;
+  animation: pulse 1s infinite;
+  text-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
